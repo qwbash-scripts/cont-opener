@@ -230,7 +230,7 @@ function Arizona:Init()
                     local event = str:match('^cont_opener:(.+);')
 
                     if event == 'collectInaccessibleContainers' then
-                        if not crypto_wallet.isCollectingInaccessibleContainers then
+                        if not crypto_wallet.isCollectingInaccessibleContainers and not crypto_wallet.isStoringAccessibleContainers then
                             if Config.mindlesslyManipulate[0] then
                                 if table.Size(containers.inaccessible_containers_in_wallet) ~= 0 or table.Size(containers.accessible_containers_in_wallet) ~= 0 then
                                     crypto_wallet.isCollectingInaccessibleContainers = true
@@ -266,12 +266,12 @@ function Arizona:Init()
                                 end
                             end
                         else
-                            Utils.msg('Я уже достаю контейнеры! Не флуди...')
+                            Utils.msg('Я уже достаю или складываю контейнеры! Не флуди...')
                         end
                     end
 
                     if event == 'storeAccessibleContainers' then
-                        if not crypto_wallet.isStoringAccessibleContainers then
+                        if not crypto_wallet.isStoringAccessibleContainers and not crypto_wallet.isCollectingInaccessibleContainers then
                             if Config.mindlesslyManipulate[0] then
                                 if table.Size(containers.accessible_containers) ~= 0 or table.Size(containers.inaccessible_containers) ~= 0 then
                                     crypto_wallet.isStoringAccessibleContainers = true
@@ -311,7 +311,7 @@ function Arizona:Init()
                                 end
                             end
                         else
-                            Utils.msg('Я уже складываю контейнеры! Не флуди...')
+                            Utils.msg('Я уже складываю или достаю контейнеры! Не флуди...')
                         end
                     end
                 end
