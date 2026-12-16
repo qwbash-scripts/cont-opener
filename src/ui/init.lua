@@ -95,11 +95,9 @@ imgui.OnFrame(function() return UI.window[0] end, function(player)
                             imgui.Columns(3)
                             UI.Components.CenterColumnText(u8(data.name)); imgui.SetColumnWidth(-1, 250)
                             imgui.NextColumn()
-                            UI.Components.CenterColumnText(string.format('{5f9a59}%s SA$', Utils.commaValue(containerDropPrices[data.name].price[0], '.'))); imgui.SetColumnWidth(-1,
-                                120)
+                            UI.Components.CenterColumnText(string.format('{5f9a59}%s SA$', Utils.commaValue(containerDropPrices[data.name].price[0], '.'))); imgui.SetColumnWidth(-1, 120)
                             imgui.NextColumn()
-                            UI.Components.CenterColumnText(u8(string.format('{5f9a59}+%s SA$ {6087c4}(%s шт.)',
-                                Utils.commaValue(containerDropPrices[data.name].price[0] * item_amount, '.'), item_amount))); imgui.SetColumnWidth(-1, 205)
+                            UI.Components.CenterColumnText(u8(string.format('{5f9a59}+%s SA$ {6087c4}(%s шт.)', Utils.commaValue(containerDropPrices[data.name].price[0] * item_amount, '.'), item_amount))); imgui.SetColumnWidth(-1, 205)
                             imgui.Columns(1)
                             imgui.Separator()
                         end
@@ -168,8 +166,7 @@ imgui.OnFrame(function() return UI.window[0] end, function(player)
                     imgui.PushFont(UI.font[18])
                     imgui.Text(ti('question-mark'))
                     imgui.PopFont()
-                    UI.Components.Tooltip(u8(
-                        'Включено - открываться будут только те контейнеры, которые находятся в инвентаре\nВыключено - открываться будут только контейнеры из крипто-сумки'))
+                    UI.Components.Tooltip(u8('Включено - открываться будут только те контейнеры, которые находятся в инвентаре\nВыключено - открываться будут только контейнеры из крипто-сумки'))
 
                     if imgui.ColorEdit4(u8('##Цвет иконки доступного к открытию контейнера'), Config.boxTypeColor, imgui.ColorEditFlags.NoInputs) then
                         Config()
@@ -215,8 +212,7 @@ imgui.OnFrame(function() return UI.window[0] end, function(player)
                     imgui.PushFont(UI.font[18])
                     imgui.Text(ti('question-mark'))
                     imgui.PopFont()
-                    UI.Components.Tooltip(u8(
-                        'Включено - будут доставаться/складывать в крипто-сумку любые контейнеры (с кд или без)\nВыключено - будут доставаться только контейнеры с КД и складываться контейнеры без КД'))
+                    UI.Components.Tooltip(u8('Включено - будут доставаться/складывать в крипто-сумку любые контейнеры (с кд или без)\nВыключено - будут доставаться только контейнеры с КД и складываться контейнеры без КД'))
 
                     imgui.Separator()
 
