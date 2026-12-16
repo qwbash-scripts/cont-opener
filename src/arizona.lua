@@ -53,6 +53,8 @@ containers = {
     last_container_opened = nil
 }
 
+currentSet = nil
+
 function Arizona:Init()
     addEventHandler('onReceivePacket', function(id, bs)
         if id == 220 then
@@ -184,6 +186,12 @@ function Arizona:Init()
                                     containers.inaccessible_containers[item.slot] = nil
                                 end
                             end
+                        end
+
+                        -- Set
+                        -- window.executeEvent('event.inventory.playerInventory', `[{"action":1,"data":{"skin":{"model":1106,"background":-1},"buttons":20485,"accsPages":{"total":3,"page":2}}}]`);
+                        if json[1].action == 1 and json[1].data.accsPages then
+                            currentSet = json[1].data.accsPages.page
                         end
                     end
 

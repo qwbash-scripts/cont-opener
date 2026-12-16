@@ -15,6 +15,7 @@ Config = {
     buyCostOfVC = imgui.new.int(112),
     selectedCryptoWallet = imgui.new.int(3),
     selectedEarnedMoneyForumula = imgui.new.int(0),
+    selectedSet = imgui.new.int(0),
     openInInventory = imgui.new.bool(false),
     boxTypeColor = imgui.new.float[4](0.227451, 0.490196, 0.909804, 1.0),
     hideMessagesFromPremiumVIP = imgui.new.bool(false),

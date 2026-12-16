@@ -1,10 +1,12 @@
 EarnedMoneyFormulas = { u8('Нет бонусов'), u8('Уровень ВИП'), u8('Выбранная сумка'), u8('Уровень ВИП + Выбранная сумка') }
+Sets = { u8('1 сет'), u8('2 сет'), u8('3 сет') }
 UI = {
     window = imgui.new.bool(false),
     currentDateLog = '',
     earnedMoney = 0,
     cryptoWalletsCombo = imgui.new['const char*'][#crypto_wallet.list](crypto_wallet.list),
     EarnedMoneyFormulasCombo = imgui.new['const char*'][#EarnedMoneyFormulas](EarnedMoneyFormulas),
+    SetsCombo = imgui.new['const char*'][#Sets](Sets),
     priceSearchInput = imgui.new.char[256](),
     Components = {
         TextColoredRGB = require('ui.components.text-colored-rgb'),
@@ -93,9 +95,11 @@ imgui.OnFrame(function() return UI.window[0] end, function(player)
                             imgui.Columns(3)
                             UI.Components.CenterColumnText(u8(data.name)); imgui.SetColumnWidth(-1, 250)
                             imgui.NextColumn()
-                            UI.Components.CenterColumnText(string.format('{5f9a59}%s SA$', Utils.commaValue(containerDropPrices[data.name].price[0], '.'))); imgui.SetColumnWidth(-1, 120)
+                            UI.Components.CenterColumnText(string.format('{5f9a59}%s SA$', Utils.commaValue(containerDropPrices[data.name].price[0], '.'))); imgui.SetColumnWidth(-1,
+                                120)
                             imgui.NextColumn()
-                            UI.Components.CenterColumnText(u8(string.format('{5f9a59}+%s SA$ {6087c4}(%s шт.)', Utils.commaValue(containerDropPrices[data.name].price[0] * item_amount, '.'), item_amount))); imgui.SetColumnWidth(-1, 205)
+                            UI.Components.CenterColumnText(u8(string.format('{5f9a59}+%s SA$ {6087c4}(%s шт.)',
+                                Utils.commaValue(containerDropPrices[data.name].price[0] * item_amount, '.'), item_amount))); imgui.SetColumnWidth(-1, 205)
                             imgui.Columns(1)
                             imgui.Separator()
                         end
@@ -164,7 +168,8 @@ imgui.OnFrame(function() return UI.window[0] end, function(player)
                     imgui.PushFont(UI.font[18])
                     imgui.Text(ti('question-mark'))
                     imgui.PopFont()
-                    UI.Components.Tooltip(u8('Включено - открываться будут только те контейнеры, которые находятся в инвентаре\nВыключено - открываться будут только контейнеры из крипто-сумки'))
+                    UI.Components.Tooltip(u8(
+                        'Включено - открываться будут только те контейнеры, которые находятся в инвентаре\nВыключено - открываться будут только контейнеры из крипто-сумки'))
 
                     if imgui.ColorEdit4(u8('##Цвет иконки доступного к открытию контейнера'), Config.boxTypeColor, imgui.ColorEditFlags.NoInputs) then
                         Config()
@@ -195,12 +200,13 @@ imgui.OnFrame(function() return UI.window[0] end, function(player)
                     if imgui.Combo(u8('СумОчка'), Config.selectedCryptoWallet, UI.cryptoWalletsCombo, #crypto_wallet.list) then
                         Config()
                     end
-                    if imgui.Combo(u8('##Какие у тебя бонусы?'), Config.selectedEarnedMoneyForumula, UI.EarnedMoneyFormulasCombo, #EarnedMoneyFormulas) then
+                    if imgui.Combo(u8('Какие у тебя бонусы?'), Config.selectedEarnedMoneyForumula, UI.EarnedMoneyFormulasCombo, #EarnedMoneyFormulas) then
+                        Config()
+                    end
+                    if imgui.Combo(u8('Какой у тебя сет для открытия?'), Config.selectedSet, UI.SetsCombo, #Sets) then
                         Config()
                     end
                     imgui.PopItemWidth()
-                    imgui.SameLine()
-                    imgui.Text(u8('Какие у тебя бонусы?'))
 
                     if imgui.Checkbox(u8('Доставать/складывать все контейнеры из/в крипто-сумки'), Config.mindlesslyManipulate) then
                         Config()
@@ -209,7 +215,8 @@ imgui.OnFrame(function() return UI.window[0] end, function(player)
                     imgui.PushFont(UI.font[18])
                     imgui.Text(ti('question-mark'))
                     imgui.PopFont()
-                    UI.Components.Tooltip(u8('Включено - будут доставаться/складывать в крипто-сумку любые контейнеры (с кд или без)\nВыключено - будут доставаться только контейнеры с КД и складываться контейнеры без КД'))
+                    UI.Components.Tooltip(u8(
+                        'Включено - будут доставаться/складывать в крипто-сумку любые контейнеры (с кд или без)\nВыключено - будут доставаться только контейнеры с КД и складываться контейнеры без КД'))
 
                     imgui.Separator()
 
@@ -253,7 +260,8 @@ imgui.OnFrame(function() return UI.window[0] end, function(player)
 
         if imgui.BeginChild('earned money', imgui.ImVec2(-1, 60), true) then
             local earnedMoney = UI.earnedMoney
-            local rainbowRainbowMoneyVC = Utils.rainbow_text(string.format('+%s VC$', Utils.commaValue(math.floor(earnedMoney / Config.buyCostOfVC[0]), '.')), { 'af47ff', 'db8eff', 'cb74ff' })
+            local rainbowRainbowMoneyVC = Utils.rainbow_text(string.format('+%s VC$', Utils.commaValue(math.floor(earnedMoney / Config.buyCostOfVC[0]), '.')),
+                { 'af47ff', 'db8eff', 'cb74ff' })
 
             UI.Components.CenterText(u8(string.format('Итоговая сумма: {5f9a59}+%s SA$ {ffffff}(%s{ffffff})', Utils.commaValue(earnedMoney, '.'), rainbowRainbowMoneyVC)), true)
             imgui.EndChild()

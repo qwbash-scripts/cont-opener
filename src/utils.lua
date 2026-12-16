@@ -1,7 +1,7 @@
 Utils = {}
 
 function Utils.msg(...)
-    return sampAddChatMessage(string.format('[ :lua: ] Cont Opener{ffffff}: %s', table.concat({ ... }, ' ')), 15890980)
+    return sampAddChatMessage(string.format('[ :no_entry: ] Cont Opener{ffffff}: %s', table.concat({ ... }, ' ')), 15890980)
 end
 
 function Utils.commaValue(n, char) -- https://www.blast.hk/threads/39380/

@@ -52,6 +52,16 @@ function main()
             return
         end
 
+        if currentSet == nil then
+            Utils.msg('Не удалось получить номер Вашего текущего сета. Откройте инвентарь.')
+            return
+        end
+
+        if Config.selectedSet[0] + 1 ~= currentSet then
+            Utils.msg('У тебя выбран не тот сет!')
+            return
+        end
+
         if not Config.openInInventory[0] and table.Size(containers.accessible_containers_in_wallet) == 0 then
             Utils.msg('Нету доступных контейнеров в сумке или не удалось получить их количество!')
             return
